@@ -1,0 +1,13 @@
+build/
+__pycache__/
+*.pyc
+*.swf
+*.bin
+*.cab
+*.exe
+*.dll
+*.log
+*.dump
+private/
+vehicle-capture/
+.env

@@ -1,0 +1,22 @@
+name: Build and host-check Hello World
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Host mock tests
+        run: make test
+      - name: Pinned CeGCC target build and PE verification
+        run: make container
+      - name: Hash executable
+        run: sha256sum build/hello.exe > build/hello.exe.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: explorer-sync2-P0-binary-NOT-USB-INSTALLER
+          path: |
+            build/hello.exe
+            build/hello.exe.sha256
+            build/hello-pe.txt
